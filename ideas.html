@@ -449,6 +449,8 @@ $("#selectCopyText").addEventListener("click", () => {$("#manualCopy").focus(); 
 $("#closeCopyDialog").addEventListener("click", () => {$("#copyDialog").close();});
 if (location.protocol === "file:") $("#sharedLink").href = "https://leileieeeeeeee.github.io/trip-companion/";
 restorePersonal();
+if (location.hash === "#organizer") selectTab("organizer");
+window.addEventListener("hashchange", () => selectTab(location.hash === "#organizer" ? "organizer" : "personal"));
 </script>
 </body>
 </html>
