@@ -1,13 +1,42 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Australia 2026 V11.2</title>
-<style>body{margin:0;background:#f5f2eb;color:#17232b;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}main{max-width:760px;margin:auto;padding:10px 11px 70px}.head{display:flex;justify-content:space-between;align-items:center}.muted,small{font-size:12px;color:#748087}.tabs{display:flex;gap:7px;overflow:auto;position:sticky;top:0;background:#f5f2eb;padding:9px 0}.tab,.btn{border:0;border-radius:999px;padding:8px 11px;font-weight:700}.tab{background:#fffefa;border:1px solid #e5ddd1;white-space:nowrap}.tab.on{background:#173d4b;color:white}.now{background:linear-gradient(135deg,#173d4b,#18748c);color:white;border-radius:20px;padding:16px}.card{background:#fffefa;border:1px solid #e5ddd1;border-radius:16px;padding:13px;margin-top:9px}.event{display:grid;grid-template-columns:55px 1fr;gap:8px;padding:11px 0;border-top:1px solid #eee7dd}.event:first-child{border-top:0}.event.done{opacity:.3}.hotel{border-left:4px solid #d69a3b}.chip{font-size:11px;background:#edf3f4;border-radius:999px;padding:5px 8px;display:inline-block;margin:3px}.status{padding:9px 11px;background:#edf4f5;border-radius:12px;margin:8px 0;font-size:12px}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.primary{background:white;color:#17495a}.soft{background:#e9f1f3;color:#17596b}a{text-decoration:none}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mini{background:#f7f4ee;border-radius:12px;padding:10px}@media(max-width:520px){.grid{grid-template-columns:1fr}}</style></head><body><main>
-<div class="head"><div><b>Australia 2026 <small>V11.2</small></b><div class="muted">悉尼 × 黄金海岸 · 分享查看</div></div><a class="btn soft" href="admin.html">管理</a></div><div class="status" id="status">☁ 正在读取最新行程…</div><div class="tabs" id="tabs"></div><div id="view"></div>
-<script>const BASE="https://dstkvlhjomuyoceijfft.supabase.co/rest/v1",KEY="sb_publishable_DkP-qII7LMS2C-FuBhPAeQ_tOeA_MiM",H={"apikey":KEY,"Authorization":"Bearer "+KEY};let trip,events=[],stays=[],cur="总览";const $=q=>document.querySelector(q),mins=t=>{let p=String(t||"00:00").slice(0,5).split(":");return +p[0]*60 + +p[1]},today=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"Australia/Sydney"}).format(new Date()),map=q=>/^https?:\/\//i.test(q||"")?q:"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q||"");
-async function get(p){let r=await fetch(BASE+p,{headers:H});if(!r.ok)throw Error("HTTP "+r.status);return r.json()}
-function target(e){return e.map_url||e.place_name||""}
-function route(a){let p=a.map(target).filter(Boolean);if(p.length<2)return map(p[0]||"");return"https://www.google.com/maps/dir/?api=1&origin="+encodeURIComponent(p[0])+"&destination="+encodeURIComponent(p.at(-1))+(p.length>2?"&waypoints="+encodeURIComponent(p.slice(1,-1).join("|")):"")+"&travelmode=transit"}
-const C={Sydney:[-33.8688,151.2093,"Australia/Sydney"],"Gold Coast":[-28.0167,153.4,"Australia/Brisbane"],Kiama:[-34.6713,150.8565,"Australia/Sydney"],Melbourne:[-37.8136,144.9631,"Australia/Melbourne"]};
-function city(e){let s=((e.title||"")+" "+(e.place_name||"")).toLowerCase();if(/kiama/.test(s))return"Kiama";if(/gold coast|southport|dreamworld|burleigh|ool\b/.test(s))return"Gold Coast";if(/melbourne|\bmel\b/.test(s))return"Melbourne";if(/sydney|darling|bondi|glebe|fish market|\bsyd\b/.test(s))return"Sydney";return null}
-async function wx(d){let g={};events.filter(e=>e.event_date===d).forEach(e=>{let c=city(e);if(c)(g[c]??=[]).push(mins(e.event_time))});let names=Object.keys(g);if(!names.length)names=["Sydney"];let out="";for(let n of names){let a=g[n]||[720],m=Math.round(a.reduce((x,y)=>x+y,0)/a.length),hr=Math.max(0,Math.min(23,Math.round(m/60))),p=C[n],u=`https://api.open-meteo.com/v1/forecast?latitude=${p[0]}&longitude=${p[1]}&hourly=temperature_2m,apparent_temperature,precipitation_probability,wind_speed_10m&timezone=${encodeURIComponent(p[2])}&start_date=${d}&end_date=${d}`,j=await(await fetch(u)).json(),h=j.hourly;out+=`<div class="event"><b>${n}</b><div><small>${String(hr).padStart(2,"0")}:00附近</small><br><span class="chip">🌡 ${h.temperature_2m[hr]}° · 体感${h.apparent_temperature[hr]}°</span><span class="chip">🌧 ${h.precipitation_probability[hr]}%</span><span class="chip">💨 ${h.wind_speed_10m[hr]}km/h</span></div></div>`}return out}
-async function boot(){try{trip=(await get("/trips?slug=eq.australia-2026&select=id&limit=1"))[0];events=await get("/events?trip_id=eq."+trip.id+"&select=*&order=event_date.asc,event_time.asc");try{stays=await get("/trip_stays?trip_id=eq."+trip.id+"&select=*")}catch{};$("#status").textContent="☁ 最新行程 · "+events.length+" 项";tabs();let d=today();if(d>="2026-09-26"&&d<="2026-10-04")cur=d;render()}catch(e){$("#status").textContent="⚠ "+e.message}}
-function tabs(){let ds=[...new Set(events.map(e=>e.event_date))];$("#tabs").innerHTML='<button class="tab" data-d="总览">总览</button>'+ds.map(d=>`<button class="tab" data-d="${d}">${d.slice(5).replace("-","/")}</button>`).join("");document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{cur=b.dataset.d;render()})}
-async function render(){document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("on",b.dataset.d===cur));if(cur==="总览"){let up=events.filter(e=>!e.completed).slice(0,6);$("#view").innerHTML=`<div class="now"><small>旅行总览</small><h2>Australia 2026</h2><p>${events.length} 个云端项目</p></div><div class="card"><b>接下来</b><div class="grid">${up.map(e=>`<div class="mini"><small>${e.event_date.slice(5)} · ${String(e.event_time).slice(0,5)}</small><br><b>${e.title}</b></div>`).join("")}</div></div><div class="card"><b>住宿</b><div class="grid">${stays.filter(s=>!s.no_stay&&s.hotel_name).map(s=>`<div class="mini"><small>${s.stay_date.slice(5)}</small><br><b>${s.hotel_name}</b></div>`).join("")||'<span class="muted">待补充</span>'}</div></div>`;return}let a=events.filter(e=>e.event_date===cur),next=a.find(e=>!e.completed)||a.at(-1),s=stays.find(x=>x.stay_date===cur);$("#view").innerHTML=`<div class="now"><small>现在该干嘛</small><h2>${next?String(next.event_time).slice(0,5)+" · "+next.title:"今天完成"}</h2>${next&&target(next)?`<div class="actions"><a class="btn primary" target="_blank" href="${map(target(next))}">🧭 下一站</a><a class="btn primary" target="_blank" href="${route(a.filter(e=>!e.completed))}">🗺 今日剩余路线</a></div>`:""}</div><div class="card" id="weather"><b>天气</b><div class="muted">按当天城市和时间加载…</div></div><div class="card hotel"><small>🏨 今晚住哪</small><b style="display:block">${s?(s.no_stay?"今晚不住宿":s.hotel_name||"待补充"):"待补充"}</b>${s&&!s.no_stay&&(s.map_target||s.hotel_name)?`<div class="actions"><a class="btn soft" target="_blank" href="${map(s.map_target||s.hotel_name)}">酒店导航</a></div>`:""}</div><div class="card">${a.map(e=>`<div class="event ${e.completed?"done":""}"><b>${String(e.event_time).slice(0,5)}</b><div><b>${e.title}</b><br><small>${e.place_name||""}</small>${target(e)?`<div><a target="_blank" href="${map(target(e))}">🧭 导航</a></div>`:""}</div></div>`).join("")}</div>`;try{$("#weather").innerHTML="<b>天气</b>"+await wx(cur)}catch{$("#weather").innerHTML="<b>天气</b><div class=muted>天气暂不可用</div>"}}boot();</script></main></body></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#173d4b">
+<meta name="description" content="5 人美西冬日自驾共享行程：洛杉矶、拉斯维加斯、Page、大峡谷、优胜美地、旧金山与一号公路。每日安排、住宿区域和返程方案。">
+<title>美西冬日自驾 · Trip Companion</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="stylesheet" href="./styles.css?v=west-1">
+<script defer src="./config.js"></script><script defer src="./itinerary.js?v=west-1"></script><script defer src="./app.js?v=west-1"></script>
+</head>
+<body>
+<a class="skip-link" href="#content">跳到行程内容</a>
+<header class="site-header">
+<a class="brand" href="./" aria-label="Trip Companion 首页"><span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/><path d="m16 8-2.5 5.5L8 16l2.5-5.5L16 8Z" fill="currentColor"/></svg></span><span>Trip Companion<small>一起出发，一起看风景</small></span></a>
+<div class="header-actions"><span class="shared-label">5 人共享行程</span><button class="button button-outline" id="shareButton" type="button">分享行程</button></div>
+</header>
+<main>
+<section class="hero" aria-labelledby="tripTitle">
+<div class="hero-copy"><p class="eyebrow">WEST COAST ROAD TRIP</p><h1 id="tripTitle">美西冬日自驾</h1><p class="hero-description">城市、峡谷与雪山，一路开到太平洋。</p><div class="hero-meta"><span>2026.02.02 — 02.13</span><span>12 天</span><span>5 位旅伴</span></div><p class="hero-note">行程草案 · 返程方案待定</p></div>
+<div class="route-panel" aria-label="行程主线"><span class="route-caption">THE JOURNEY</span><ol class="route-list">
+<li><span>洛杉矶</span><small>02.02 – 02.03</small></li>
+<li><span>拉斯维加斯 · Page · 大峡谷</span><small>02.04 – 02.07</small></li>
+<li><span>优胜美地</span><small>02.08 – 02.09</small></li>
+<li><span>旧金山</span><small>02.10 – 02.11</small></li>
+<li><span>一号公路 · 洛杉矶</span><small>02.12 – 02.13 · 续程备选</small></li>
+</ol></div>
+</section>
+<div class="sync-row"><p id="syncStatus" role="status">正在载入行程…</p><button class="text-button" id="refreshButton" type="button">刷新行程</button></div>
+<nav class="section-nav" aria-label="行程栏目">
+<button type="button" class="section-button active" data-view="overview" aria-current="page">行程总览</button>
+<button type="button" class="section-button" data-view="plans">返程方案 <span>3</span></button>
+<button type="button" class="section-button" data-view="stays">住宿安排</button>
+<a class="section-button" href="./ideas.html">旅伴想法</a>
+<button type="button" class="print-button" id="printButton">打印行程</button>
+</nav>
+<nav class="date-nav" id="dateNav" aria-label="按日期查看"></nav>
+<div id="content" tabindex="-1"></div>
+<noscript><section class="panel"><h2>美西共享行程</h2><p>行程日期为 2026 年 2 月 2 日至 13 日。请启用 JavaScript 查看每日行程、住宿和导航。</p></section></noscript>
+<footer class="site-footer"><div><strong>一起把这段路，变成回忆。</strong><p>日期按原表录入；车程为原表估计，住宿区域不代表已预订。<br>公路与公园链接提供当前信息，不能代表行程日期当天的开放情况。</p></div><a href="./admin.html">私人管理</a></footer>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body></html>

@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173d4b">
+<meta name="description" content="美西旅伴想法收集卡：填写后复制到微信群，汇总为AI行程整理稿。支持下载后离线填写，无需账号。">
+<title>美西旅伴填写卡 · Trip Companion</title>
+<style>
+:root{color-scheme:light;--ink:#173641;--muted:#617477;--teal:#173d4b;--accent:#176d87;--soft:#e5efee;--line:#dcded2;--paper:#fffefa;--back:#f5f2eb;--gold:#dcad64}
+*{box-sizing:border-box}body{margin:0;background:var(--back);color:var(--ink);font:1rem/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}h1,h2,h3,p{margin:0}h1{font-size:clamp(2rem,5vw,3rem);line-height:1.2;letter-spacing:-.03em}h2{font-size:1.25rem;line-height:1.4}h3{font-size:1rem}button,input,textarea,select{font:inherit}button,a,input,textarea,select{-webkit-tap-highlight-color:transparent}button{cursor:pointer}button:disabled{cursor:wait;opacity:.6}a{color:var(--accent)}[hidden]{display:none!important}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #d59234;outline-offset:3px}.shell{max-width:1160px;margin:auto;padding:24px 22px 80px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}.wordmark{font-size:.875rem;font-weight:800;letter-spacing:.12em;color:var(--teal)}.back-link{font-size:.9375rem;text-decoration:none;border-bottom:1px solid #aabfc1;padding-bottom:2px}.hero{background:var(--teal);color:white;border-radius:24px;padding:34px 36px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;right:-120px;top:-190px;width:500px;height:500px;border:1px solid #ffffff18;border-radius:50%;pointer-events:none}.hero .kicker{font-size:.875rem;color:#d2e2df;margin-bottom:13px;letter-spacing:.05em}.hero p{max-width:760px}.hero .intro{margin-top:16px;color:#e0eceb;line-height:1.8}.hero .actions{margin-top:24px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:46px;border:1px solid transparent;border-radius:11px;padding:10px 16px;background:var(--soft);color:var(--teal);font-weight:700;text-decoration:none;line-height:1.4}.btn:hover{background:#d3e5e3}.btn.primary{background:var(--accent);color:white}.btn.primary:hover{background:#125a6f}.btn.light{background:#fffefa;color:var(--teal)}.btn.outline-light{border-color:#8aa4ac;background:transparent;color:white}.btn.quiet{background:transparent;border-color:var(--line)}.btn.small{min-height:42px;font-size:.875rem;padding:8px 12px}.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.hero-note{font-size:.875rem;color:#c8dbda;margin-top:13px}.flow{display:flex;gap:28px;align-items:center;flex-wrap:wrap;padding:22px 3px;color:#586e72;font-size:.9375rem}.flow strong{color:var(--teal)}.section-tabs{display:flex;gap:9px;border-bottom:1px solid var(--line);margin-bottom:24px}.section-tab{font-size:1rem;font-weight:750;border:0;border-bottom:3px solid transparent;background:transparent;padding:14px 18px;color:var(--muted)}.section-tab[aria-selected="true"]{color:var(--teal);border-bottom-color:var(--teal)}.personal-layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(310px,1fr);gap:22px;align-items:start}.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:23px;margin-bottom:16px}.card-subtitle{color:var(--muted);font-size:.9375rem;margin-top:7px}.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px}.field{margin-top:17px}.field label,.field legend{display:block;font-size:.9375rem;font-weight:650;margin-bottom:6px}.field input,.field textarea,.field select{width:100%;padding:10px 12px;border:1px solid #c8cfc6;border-radius:10px;color:var(--ink);background:white;min-height:46px}.field textarea{resize:vertical;min-height:92px;line-height:1.6}.field select{appearance:none;padding-right:40px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cpath d='m5 8 5 5 5-5' fill='none' stroke='%23173d4b' stroke-width='1.7'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.field.full{grid-column:1/-1}.help{font-size:.875rem;line-height:1.6;color:var(--muted);margin-top:6px}.required{font-size:.875rem;color:#9a5b20;margin-left:5px}.preview-card{position:sticky;top:18px;border-top:4px solid #c7944f}.preview-card .output{margin-top:15px;width:100%;min-height:490px;max-height:65vh;border:1px solid var(--line);border-radius:11px;background:#f6f8f3;color:#29434a;padding:15px;font: .9375rem/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;resize:vertical}.preview-card .btn.primary{width:100%;margin-top:12px}.draft-state{margin:12px 0;color:var(--muted);font-size:.875rem;min-height:24px}.copy-tip{background:#eef3ef;border-radius:12px;padding:13px 15px;font-size:.875rem;color:#466465;margin-top:17px}.form-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 3px 18px}.form-footer .btn{font-weight:500}.organizer-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}.organizer-grid .field textarea.big{min-height:310px}.organizer-grid .output{width:100%;min-height:560px;resize:vertical;padding:16px;background:#f6f8f3;border:1px solid var(--line);border-radius:12px;font: .9375rem/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;color:#29434a;margin-top:16px}.waiting{border:1px dashed #adc2c0;background:#eff4ef;border-radius:18px;padding:32px 24px;text-align:center;color:#607674}.waiting h2{color:var(--ink);margin-bottom:10px}.count{font-size:.875rem;color:var(--accent);margin-top:8px}.organizer-result .actions{margin-top:13px}.accordion{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:17px 21px;margin-top:20px}.accordion summary{cursor:pointer;font-weight:700}.source-note{font-size:.875rem;color:var(--muted);margin:13px 0}.route-table{width:100%;border-collapse:collapse;font-size:.9375rem}.route-table th,.route-table td{text-align:left;padding:10px 8px;border-bottom:1px solid #e5e7de;vertical-align:top}.route-table th{color:var(--muted);font-size:.875rem}.route-table td:first-child{width:88px;white-space:nowrap;font-variant-numeric:tabular-nums}.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}.plan{border:1px solid #d9e0d6;background:#f5f8f1;border-radius:12px;padding:14px}.plan p{font-size:.875rem;color:#526b6e;margin-top:8px}.footer{border-top:1px solid var(--line);margin-top:28px;padding-top:18px;color:var(--muted);font-size:.875rem}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);max-width:calc(100% - 32px);background:var(--teal);color:#fff;padding:13px 20px;border-radius:12px;box-shadow:0 8px 28px #173d4b30;z-index:10;font-size:.9375rem;white-space:pre-line}.copy-dialog{width:min(660px,calc(100% - 28px));max-height:88vh;overflow:auto;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:23px;box-shadow:0 20px 80px #0003}.copy-dialog::backdrop{background:#102c3b99;backdrop-filter:blur(3px)}.copy-dialog textarea{width:100%;min-height:310px;margin:16px 0;padding:13px;border:1px solid #bdc9c0;border-radius:11px;font: .9375rem/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}.copy-dialog .actions{justify-content:flex-end}
+@media(max-width:950px){.personal-layout,.organizer-grid{grid-template-columns:1fr}.preview-card{position:static}.preview-card .output{min-height:320px;max-height:none}.plans{grid-template-columns:1fr}.organizer-grid .output{min-height:450px}.flow{gap:12px 22px}}
+@media(max-width:600px){.shell{padding:17px 14px 65px}.hero{padding:27px 22px;border-radius:19px}.hero .intro{font-size:.9375rem}.hero .actions .btn{flex:1 1 170px}.grid{grid-template-columns:1fr}.card{padding:19px}.topbar{gap:12px}.wordmark{font-size:.8125rem;letter-spacing:.07em}.flow{font-size:.875rem;padding:18px 2px}.section-tab{padding:12px 14px}.form-footer{align-items:flex-start}.card-head{display:block}.card-head .btn{margin-top:10px}.route-table th,.route-table td{padding:9px 5px}}
+@media(prefers-reduced-motion:no-preference){.btn{transition:background .15s}.section-tab{transition:color .15s,border-color .15s}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar"><p class="wordmark">TRIP COMPANION</p><a class="back-link" id="sharedLink" href="./index.html">返回共享行程</a></header>
+  <section class="hero" aria-labelledby="page-title">
+    <p class="kicker">预计 5 位旅伴 · 2026/02/02–02/13 · 原表日期</p>
+    <h1 id="page-title">把每个人的想法收齐。</h1>
+    <p class="intro">先写下自己的时间、必去清单和旅行节奏，复制到微信群。收齐后，由组织者汇总成一份整理稿，再交给 AI 协调共同路线和分组安排。</p>
+    <div class="actions"><button class="btn light" id="copyTemplate" type="button">复制微信群填写模板</button><button class="btn outline-light" id="downloadOffline" type="button">下载离线填写页</button></div>
+    <p class="hero-note">搭子打不开网页时，直接在微信群填写文字模板即可；离线页下载后也可直接打开。</p>
+  </section>
+  <div class="flow" aria-label="使用步骤"><span><strong>先填写</strong> · 各自说清需求</span><span><strong>发群里</strong> · 文字统一收集</span><span><strong>再汇总</strong> · 一次交给 AI</span></div>
+
+  <nav class="section-tabs" role="tablist" aria-label="填写或汇总">
+    <button class="section-tab" id="personalTab" role="tab" aria-selected="true" aria-controls="personalPanel" type="button">填写我的想法</button>
+    <button class="section-tab" id="organizerTab" role="tab" aria-selected="false" aria-controls="organizerPanel" tabindex="-1" type="button">汇总给 AI</button>
+  </nav>
+
+  <section id="personalPanel" role="tabpanel" aria-labelledby="personalTab">
+    <div class="personal-layout">
+      <form id="personalForm">
+        <section class="card" aria-labelledby="who-heading">
+          <h2 id="who-heading">你什么时候能来？</h2>
+          <p class="card-subtitle">日期和时刻按当地时间填写，年份以你的实际机票为准。</p>
+          <div class="grid">
+            <div class="field full"><label for="nickname">昵称<span class="required">必填</span></label><input id="nickname" name="nickname" maxlength="80" required autocomplete="nickname" placeholder="群里怎么称呼你"></div>
+            <div class="field"><label for="availableFrom">最早可参加日期</label><input id="availableFrom" name="availableFrom" type="date"></div>
+            <div class="field"><label for="availableTo">最晚可参加日期</label><input id="availableTo" name="availableTo" type="date"></div>
+            <div class="field"><label for="arrivalCity">抵达城市 / 机场</label><input id="arrivalCity" name="arrivalCity" maxlength="180" placeholder="例如：洛杉矶 LAX"></div>
+            <div class="field"><label for="arrivalTime">抵达日期与当地时间</label><input id="arrivalTime" name="arrivalTime" type="datetime-local"></div>
+            <div class="field"><label for="departureCity">离开城市 / 机场</label><input id="departureCity" name="departureCity" maxlength="180" placeholder="未确定可写待定"></div>
+            <div class="field"><label for="departureTime">离开日期与当地时间</label><input id="departureTime" name="departureTime" type="datetime-local"></div>
+          </div>
+        </section>
+        <section class="card" aria-labelledby="fixed-heading">
+          <h2 id="fixed-heading">哪些安排已经不能改？</h2>
+          <p class="card-subtitle">把已出票、必须返程等硬约束，与希望去的地方分开写。</p>
+          <div class="field"><label for="ticketStatus">机票状态</label><select id="ticketStatus" name="ticketStatus"><option value="">请选择</option value="未订">未订</option><option value="部分已订">部分已订</option><option value="全部已订">全部已订</option><option value="待确认">待确认</option></select></div>
+          <div class="field"><label for="bookedFlights">已订航班 / 已确认交通</label><textarea id="bookedFlights" name="bookedFlights" maxlength="5000" rows="3" placeholder="航段、日期、当地到达/起飞时间；能否更改。没有预订可写“未订”。"></textarea></div>
+          <div class="field"><label for="hardConstraints">其他不可调整的安排</label><textarea id="hardConstraints" name="hardConstraints" maxlength="4000" rows="3" placeholder="例如：2/11 必须到达拉斯维加斯；或某晚已订不可退住宿。"></textarea></div>
+        </section>
+        <section class="card" aria-labelledby="wishes-heading">
+          <h2 id="wishes-heading">这趟最想看什么？</h2>
+          <p class="card-subtitle">一行一项，也可以附上想去的原因。</p>
+          <div class="field"><label for="mustGo">必去 / 优先满足</label><textarea id="mustGo" name="mustGo" maxlength="4000" rows="3" placeholder="例如：优胜美地；希望留出一天慢慢看雪景。"></textarea></div>
+          <div class="field"><label for="optional">有时间再去</label><textarea id="optional" name="optional" maxlength="4000" rows="3" placeholder="可选景点、餐厅或活动"></textarea></div>
+          <div class="field"><label for="avoid">不想去 / 不接受的安排</label><textarea id="avoid" name="avoid" maxlength="4000" rows="3" placeholder="例如：不想每天换酒店；不接受连续长途夜间驾驶。"></textarea></div>
+          <div class="field"><label for="returnPreference">倾向的返程方案</label><select id="returnPreference" name="returnPreference"><option value="">暂未决定</option value="方案1：国家公园线，2/11一起回洛杉矶">方案 1 · 国家公园线</option><option value="方案2：2人先返程，3人继续一号公路">方案 2 · 2 人先走，3 人继续沿海</option><option value="方案3：舍弃一号公路，2/11在旧金山结束">方案 3 · 2/11 在旧金山结束</option></select><p class="help">三种方案的完整说明在页面下方，选择仅表达意向。</p></div>
+        </section>
+        <section class="card" aria-labelledby="pace-heading">
+          <h2 id="pace-heading">预算、驾驶与住宿</h2>
+          <div class="field"><label for="budget">预算金额、币种与计价单位</label><input id="budget" name="budget" maxlength="300" placeholder="例如：每人 1.5 万人民币；也可以填区间"></div>
+          <div class="field"><label for="budgetScope">预算包含与不包含什么？</label><textarea id="budgetScope" name="budgetScope" maxlength="3000" rows="3" placeholder="说明是否包括国际机票、酒店、租车油费、门票、餐饮等。"></textarea></div>
+          <div class="grid">
+            <div class="field"><label for="driving">是否参与驾驶</label><select id="driving" name="driving"><option value="">请选择</option><option value="可以参与轮换驾驶">可以参与轮换驾驶</option><option value="不参与驾驶">不参与驾驶</option><option value="驾驶条件待确认">驾驶条件待确认</option></select></div>
+            <div class="field"><label for="maxDriveHours">每天可接受的自驾时长</label><input id="maxDriveHours" name="maxDriveHours" type="number" min="0" max="24" step="0.5" placeholder="小时，含搭车"><p class="help">含自己驾驶和乘车；未确定可留空。</p></div>
+            <div class="field full"><label for="pace">喜欢的旅行节奏</label><select id="pace" name="pace"><option value="">请选择</option><option value="轻松慢游，留足休息">轻松慢游，留足休息</option><option value="适中，有重点地安排">适中，有重点地安排</option><option value="可以早出或长途，优先多看景点">可以早出或长途，优先多看景点</option><option value="看具体路线再决定">看具体路线再决定</option></select></div>
+          </div>
+          <div class="field"><label for="drivingNotes">驾驶与节奏补充</label><textarea id="drivingNotes" name="drivingNotes" maxlength="3000" rows="3" placeholder="例如：可以轮换，但不熟悉雪地；不想每天赶日出。"></textarea></div>
+          <div class="field"><label for="lodging">住宿偏好</label><textarea id="lodging" name="lodging" maxlength="4000" rows="3" placeholder="每晚预算、床型、能否拼房、位置偏好，或已经约定的安排。"></textarea></div>
+          <div class="field"><label for="remarks">其他想说的</label><textarea id="remarks" name="remarks" maxlength="4000" rows="3" placeholder="饮食、活动、同行安排等"></textarea></div>
+        </section>
+        <div class="form-footer"><p class="help">个人填写仅保存在本机浏览器，不会自动上传。</p><button class="btn quiet small" id="clearPersonal" type="button">清除本机填写</button></div>
+      </form>
+
+      <aside class="card preview-card" aria-labelledby="preview-heading">
+        <h2 id="preview-heading">发到微信群的填写卡</h2>
+        <p class="card-subtitle">左侧填写时会同步生成文字。发群前可以在这里检查一遍。</p>
+        <textarea class="output" id="personalOutput" readonly aria-label="我的旅伴填写卡" spellcheck="false"></textarea>
+        <button class="btn primary" id="copyPersonal" type="button">复制我的填写卡</button>
+        <p class="draft-state" id="draftState" role="status" aria-live="polite">本机草稿尚未填写。</p>
+        <div class="copy-tip"><strong>打不开网页的搭子：</strong>把顶部的微信群模板发给他，直接在微信里填好回复。组织者仍然可以把回复一起汇总给 AI。</div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="organizerPanel" role="tabpanel" aria-labelledby="organizerTab" hidden>
+    <div class="organizer-grid">
+      <section class="card" aria-labelledby="organizer-heading">
+        <h2 id="organizer-heading">把大家的原话放在一起</h2>
+        <p class="card-subtitle">复制微信群里每个人的填写卡，一人一段。没有按模板填写的原话也可以一起粘贴。</p>
+        <div class="field"><label for="participantTexts">旅伴资料</label><textarea class="big" id="participantTexts" rows="12" placeholder="【旅伴 1】&#10;粘贴他的填写卡或原话……&#10;&#10;【旅伴 2】&#10;粘贴下一位的资料……"></textarea></div>
+        <p class="count" id="participantCount">预计收集 5 位旅伴；人数以实际资料为准。</p>
+        <div class="field"><label for="organizerNotes">组织者已经确认的事项（可选）</label><textarea id="organizerNotes" rows="4" placeholder="已确认的日期、谁与谁同行、已统一决定的安排，或希望 AI 优先解决的问题。"></textarea></div>
+        <p class="help">这里的多人资料只留在本页，不会自动保存或上传；关闭页面后需要重新粘贴。</p>
+        <div class="actions" style="margin-top:18px"><button class="btn primary" id="generatePrompt" type="button">生成给 AI 的整理稿</button><button class="btn quiet" id="clearOrganizer" type="button">清空汇总</button></div>
+      </section>
+
+      <section aria-label="给AI的整合结果">
+        <div class="waiting" id="organizerWaiting"><h2>资料收齐，再让 AI 统筹。</h2><p>生成的文字会附上原表 12 天路线和 3 个返程方案，并要求 AI 先整理共同行程，再处理 2 人与 3 人的分组安排。</p></div>
+        <div class="card organizer-result" id="aiResult" hidden>
+          <div class="card-head"><div><h2>一次复制，交给 AI</h2><p class="card-subtitle">包含大家的原话、基础行程和需要核对的问题。</p></div><button class="btn primary small" id="copyAiPrompt" type="button">复制整合稿</button></div>
+          <textarea class="output" id="aiOutput" readonly spellcheck="false" aria-label="给AI的行程整合稿"></textarea>
+          <p class="help">复制后发给你常用的 AI 对话。此页面不会调用任何 AI 服务。</p>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <details class="accordion">
+    <summary>查看这次讨论的基础行程与 3 个返程方案</summary>
+    <p class="source-note">以下按原表 2026 年 2 月 2–13 日整理。方案编号以原表底部详细说明为准；机票、酒店和后半段取舍仍需结合大家的资料确认。</p>
+    <table class="route-table"><thead><tr><th scope="col">日期</th><th scope="col">原表路线骨架</th></tr></thead><tbody>
+      <tr><td>2/2</td><td>抵达洛杉矶，取车、休整。</td></tr>
+      <tr><td>2/3</td><td>洛杉矶一日游，具体景点待补充。</td></tr>
+      <tr><td>2/4</td><td>洛杉矶到拉斯维加斯，傍晚大道、百乐宫喷泉。原表的 Seligman 停靠需单独核对路线。</td></tr>
+      <tr><td>2/5</td><td>拉斯维加斯到 Page，马蹄湾；下羚羊谷为可选预约。</td></tr>
+      <tr><td>2/6</td><td>Page 到大峡谷南缘，Mather Point、Yavapai、日落。</td></tr>
+      <tr><td>2/7</td><td>大峡谷日出及南缘观景台，返回拉斯维加斯。</td></tr>
+      <tr><td>2/8</td><td>拉斯维加斯到优胜美地，冬季入园路线与行车条件需核查。</td></tr>
+      <tr><td>2/9</td><td>优胜美地山谷游览；Mariposa Grove 冬季交通和时间安排需核查。</td></tr>
+      <tr><td>2/10</td><td>优胜美地到旧金山，金门大桥、艺术宫、双子峰。</td></tr>
+      <tr><td>2/11</td><td>旧金山游览；当天是否分组返程，取决于最终方案。</td></tr>
+      <tr><td>2/12</td><td>沿海方案：旧金山经 17 Mile Drive、Carmel、Bixby Bridge 南下，拟经 Solvang，住 Solvang 或圣芭芭拉。</td></tr>
+      <tr><td>2/13</td><td>沿海方案：圣芭芭拉到洛杉矶，还车、返程；具体航班未给出。</td></tr>
+    </tbody></table>
+    <div class="plans">
+      <section class="plan"><h3>方案 1 · 国家公园线</h3><p>全员改走国家公园方向，2/11 回到洛杉矶，离境日期与航班待确认。后半段尚未重排，需要另做路线。</p></section>
+      <section class="plan"><h3>方案 2 · 2 人先走，3 人继续</h3><p>2 人 2/11 从旧金山飞回拉斯维加斯或洛杉矶衔接已出票行程；3 人继续一号公路，原计划 2/13 从洛杉矶返程。</p></section>
+      <section class="plan"><h3>方案 3 · 旧金山结束</h3><p>放弃一号公路，2/11 在旧金山结束共同旅行。2 人回原出票机场，3 名未出票者的旧金山返程安排待确认。</p></section>
+    </div>
+  </details>
+  <footer class="footer">无需账号。个人草稿在本机保存，发送与汇总由你自己复制完成。离线下载得到的是一份空白填写页，不包含当前已填资料。</footer>
+</div>
+
+<div class="toast" id="notice" role="status" aria-live="polite" hidden></div>
+<dialog class="copy-dialog" id="copyDialog" aria-labelledby="copyDialogTitle">
+  <h2 id="copyDialogTitle">手动复制文字</h2>
+  <p class="help">浏览器没有允许自动复制。文字已选中，可按 Ctrl+C / ⌘C，手机长按后选择“复制”。</p>
+  <textarea id="manualCopy" readonly aria-label="等待手动复制的文字" spellcheck="false"></textarea>
+  <div class="actions"><button class="btn quiet" id="selectCopyText" type="button">全选文字</button><button class="btn primary" id="closeCopyDialog" type="button">完成</button></div>
+</dialog>
+
+<script>
+"use strict";
+const $ = selector => document.querySelector(selector);
+const DRAFT_KEY = "trip-companion-west-ideas-v1";
+const FIELD_IDS = [
+  "nickname","availableFrom","availableTo","arrivalCity","arrivalTime","departureCity","departureTime",
+  "ticketStatus","bookedFlights","hardConstraints","mustGo","optional","avoid","returnPreference",
+  "budget","budgetScope","driving","maxDriveHours","pace","drivingNotes","lodging","remarks"
+];
+const ROUTE_OUTLINE = [
+  "2026/2/2：抵达洛杉矶，取车、休整，住洛杉矶。",
+  "2/3：洛杉矶一日游，具体景点未给出，住宿栏原表留空。",
+  "2/4：洛杉矶到拉斯维加斯；傍晚大道、百乐宫喷泉。原表写约4.5h，含Seligman停靠的路线/时长必须另核对。",
+  "2/5：拉斯维加斯到Page；马蹄湾日落，下羚羊谷为可选预约。住Page。",
+  "2/6：Page到大峡谷南缘；Mather Point、Yavapai、日落。住宿区域为Tusayan或大峡谷园内，酒店未订明。",
+  "2/7：大峡谷日出、南缘观景台（Grandview、Desert View），返回拉斯维加斯。",
+  "2/8：拉斯维加斯到优胜美地山谷；原表拟经Bakersfield及140公路西侧入园。住山谷或El Portal，冬季路线需核查。",
+  "2/9：优胜美地山谷游览，酋长岩、新娘面纱瀑布、镜湖；Mariposa Grove巨杉林为需另核实冬季交通及步行时间的项目。",
+  "2/10：优胜美地到旧金山；金门大桥、艺术宫、双子峰夜景，住旧金山。",
+  "2/11：旧金山游览（渔人码头、九曲花街、联合广场），斯坦福/硅谷/Apple Park为可选；是否分组离开待定。",
+  "2/12：仅沿海续走方案：旧金山经17 Mile Drive、Carmel、Bixby Bridge南下，拟经Solvang；住Solvang或圣芭芭拉。必须核查路况及单日可行性。",
+  "2/13：仅沿海续走方案：圣芭芭拉到洛杉矶，前往LAX还车、返程；没有确定航班时刻。"
+];
+const RETURN_PLANS = [
+  "方案1（原表底部编号）：全员改走国家公园方向，2/11回到洛杉矶，离境日期与航班待确认。后半段尚未重排；不要把上面的旧金山/沿海主线直接当作这个方案。",
+  "方案2（原表底部编号）：2名已出票者2/11从旧金山飞回拉斯维加斯或洛杉矶衔接原票；3人继续一号公路，原计划2/13从洛杉矶回国。原表旁注提到若能2/14回国更宽松，但这只是待讨论选项，不能自行改票期。",
+  "方案3（原表底部编号）：舍弃一号公路，2/11全员在旧金山结束共同旅行；2名已出票者飞回原出票机场，3名未出票者拟从旧金山回国，具体机场/票期仍须确认。原表对应句子存在歧义，不要当作已经确定的机票。",
+  "编号说明：原表侧栏红字与底部列表的方案2/3编号不一致。本页统一使用底部详细列表编号。"
+];
+let noticeTimer = null, promptGenerated = false;
+
+function dataFromForm() {
+  const data = {};
+  for (const id of FIELD_IDS) data[id] = $("#" + id).value.trim();
+  return data;
+}
+function textOr(value, fallback = "待填写") {return String(value || "").trim() || fallback;}
+function localTime(value) {return value ? String(value).replace("T", " ") + "（当地时间）" : "待填写";}
+function generationStamp() {
+  const date = new Date(), pad = value => String(value).padStart(2, "0"), offset = -date.getTimezoneOffset();
+  const zone = "UTC" + (offset >= 0 ? "+" : "-") + pad(Math.floor(Math.abs(offset) / 60)) + ":" + pad(Math.abs(offset) % 60);
+  return date.getFullYear() + "-" + pad(date.getMonth() + 1) + "-" + pad(date.getDate()) + " " + pad(date.getHours()) + ":" + pad(date.getMinutes()) + ":" + pad(date.getSeconds()) + " " + zone + "（本机生成）";
+}
+function lines(value) {
+  const items = String(value || "").split(/\r?\n/).map(item => item.trim()).filter(Boolean);
+  return items.length ? items.map(item => "- " + item.replace(/^[-•]\s*/, "")).join("\n") : "- 待填写";
+}
+function buildPersonalCard(data) {
+  return [
+    "【美西旅伴填写卡 v1】",
+    "昵称：" + textOr(data.nickname),
+    "版本/更新时间：" + generationStamp(),
+    "可参加日期：" + textOr(data.availableFrom) + " 至 " + textOr(data.availableTo) + "（当地日期）",
+    "抵达城市/机场：" + textOr(data.arrivalCity),
+    "抵达日期与时间：" + localTime(data.arrivalTime),
+    "离开城市/机场：" + textOr(data.departureCity),
+    "离开日期与时间：" + localTime(data.departureTime),
+    "",
+    "【已订与硬约束】",
+    "机票状态：" + textOr(data.ticketStatus),
+    "已订航班/已确认交通：\n" + lines(data.bookedFlights),
+    "其他不可调整的安排：\n" + lines(data.hardConstraints),
+    "",
+    "【愿望与偏好】",
+    "必去/优先满足（愿望，非已订安排）：\n" + lines(data.mustGo),
+    "有时间再去：\n" + lines(data.optional),
+    "不想去/不接受：\n" + lines(data.avoid),
+    "倾向的返程方案：" + textOr(data.returnPreference, "未决定"),
+    "",
+    "【预算与节奏】",
+    "预算金额、币种与计价单位：" + textOr(data.budget),
+    "预算包含与不包含：\n" + lines(data.budgetScope),
+    "是否参与驾驶：" + textOr(data.driving),
+    "每天可接受的自驾时长（含搭车）：" + (data.maxDriveHours != null && data.maxDriveHours !== "" ? data.maxDriveHours + " 小时" : "待填写"),
+    "旅行节奏：" + textOr(data.pace),
+    "驾驶与节奏补充：\n" + lines(data.drivingNotes),
+    "住宿偏好：\n" + lines(data.lodging),
+    "其他备注：\n" + lines(data.remarks),
+    "如有修改，请重发完整最新版，并注明替换之前的填写卡。",
+    "【填写卡结束】"
+  ].join("\n");
+}
+function buildBlankTemplate() {
+  return [
+    "【美西旅伴填写模板】",
+    "大家直接复制这段，在微信里填好回复即可，不用打开网页或注册账号。",
+    "请写实际年份；所有航班日期与时刻写当地时间。不确定的写“待定”，没有预订写“未订”。",
+    "修改后请重发完整最新版，并注明替换之前的回复。",
+    "",
+    "昵称：",
+    "版本/更新时间：",
+    "可参加日期（最早—最晚）：",
+    "抵达城市/机场、日期和当地时间：",
+    "离开城市/机场、日期和当地时间：",
+    "",
+    "【已订与硬约束】",
+    "机票状态（未订/部分已订/全部已订）：",
+    "已订航段、日期和当地起降时间；能否更改：",
+    "其他不可调整的安排：",
+    "",
+    "【愿望与偏好】",
+    "必去/优先满足（愿望）：",
+    "有时间再去：",
+    "不想去/不接受：",
+    "倾向方案（1国家公园 / 2两人先走三人沿海 / 3旧金山结束 / 未定）：",
+    "",
+    "【预算与节奏】",
+    "预算（金额、币种、每人还是总额）：",
+    "包含/不包含国际机票、酒店、租车油费、门票、餐饮等：",
+    "是否可以轮换驾驶：",
+    "每天可接受自驾几小时（含搭车）：",
+    "喜欢的节奏，能否早出/夜间行车：",
+    "住宿偏好（每晚预算、床型、拼房、位置）：",
+    "其他备注：",
+    "",
+    "方案编号以原表底部详细列表为准；原表日期为2026/2/2–2/13，实际年份以各人机票确认。",
+    "【模板结束】"
+  ].join("\n");
+}
+function refreshPersonal(save = true) {
+  const data = dataFromForm();
+  $("#personalOutput").value = buildPersonalCard(data);
+  if (!save) return;
+  try {
+    localStorage.setItem(DRAFT_KEY, JSON.stringify({version:1, updatedAt:new Date().toISOString(), data}));
+    $("#draftState").textContent = "已保存在这台设备 · 不会自动上传";
+  } catch {
+    $("#draftState").textContent = "浏览器未允许保存，当前填写只留在本页；请及时复制。";
+  }
+}
+function restorePersonal() {
+  try {
+    const record = JSON.parse(localStorage.getItem(DRAFT_KEY) || "null");
+    if (record?.version === 1 && record.data && typeof record.data === "object") {
+      for (const id of FIELD_IDS) {
+        const value = record.data[id];
+        if (typeof value === "string") $("#" + id).value = value.slice(0, 6000);
+      }
+      $("#draftState").textContent = "已恢复本机草稿 · 不会自动上传";
+    }
+  } catch {
+    $("#draftState").textContent = "当前填写只保留在本页，请及时复制。";
+  }
+  refreshPersonal(false);
+}
+function announce(message) {
+  clearTimeout(noticeTimer);
+  $("#notice").textContent = message; $("#notice").hidden = false;
+  noticeTimer = setTimeout(() => {$("#notice").hidden = true;}, 6500);
+}
+async function copyText(text, title) {
+  if (!text) return;
+  try {
+    if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
+    await navigator.clipboard.writeText(text);
+    announce(title + "已复制，可以粘贴发送。");
+  } catch {
+    $("#copyDialogTitle").textContent = title + " · 手动复制";
+    $("#manualCopy").value = text;
+    if (!$("#copyDialog").open) $("#copyDialog").showModal();
+    $("#manualCopy").focus(); $("#manualCopy").select();
+    $("#manualCopy").setSelectionRange(0, text.length);
+  }
+}
+function selectTab(which, focus = false) {
+  const personal = which === "personal";
+  for (const [key, selected] of [["personal", personal], ["organizer", !personal]]) {
+    const tab = $("#" + key + "Tab");
+    tab.setAttribute("aria-selected", selected ? "true" : "false"); tab.tabIndex = selected ? 0 : -1;
+    $("#" + key + "Panel").hidden = !selected;
+    if (selected && focus) tab.focus();
+  }
+}
+function updateCount() {
+  const text = $("#participantTexts").value.trim();
+  const count = (text.match(/【美西旅伴填写卡 v1】/g) || []).length;
+  $("#participantCount").textContent = count ? "检测到 " + count + " 张结构化填写卡；其余原话一并保留，最终人数由 AI 核对。" : text ? "已收到文字资料。人数与重复信息将由 AI 根据原文核对。" : "预计收集 5 位旅伴；人数以实际资料为准。";
+}
+function buildAiPrompt(raw, organizerNotes) {
+  return [
+    "请帮我整理一趟美西自驾旅行。预计约5位旅伴，下面是基础行程、三个备选返程方案，以及大家各自的原话。请先核对实际人数，不要擅自补出第5个人。",
+    "",
+    "【工作目标】",
+    "把分散的个人需求整理成一份可讨论、可执行的共同计划。我需要先看到共同行程，再看到原表“2人先走、3人续走”的分组安排及替代方案；不要预订、付款或代发消息。",
+    "",
+    "【判断规则】",
+    "1. 逐人区分：已出票/已确认不可变更的硬约束、可参加时间、个人愿望、可选项、尚待确认。不要把“必去”愿望自动当作机票一样不可调整。",
+    "2. 优先满足明确的已订硬约束和可参加时间，再协调必去意愿与节奏。未知内容保留“待确认”，不要编造航班、酒店、预算、时间、驾驶能力或所有人已同意的结论。",
+    "3. 如果不同人的硬约束冲突、有人资料缺失、原话自相矛盾或年份不一致，明确指出谁与什么冲突，并给最少必要的待确认问题。不要替参与者做不可逆决定。",
+    "4. 原表写2026年2月2日至13日。如实际机票年份不同，先指出，不能自行改成下一年。所有日期与航班时间按所在城市当地时间核对。",
+    "5. 预算必须保留币种、每人/总额及包含范围，口径不同先换成可比较的口径；没有信息不编造数字。不要把方案选择当作已出票。",
+    "6. 同一昵称有多个版本时，按明确的版本/更新时间识别最新版，并说明被替换的旧意见。如果无法确认哪个是最新，指出冲突，不静默合并互相矛盾的内容。",
+    "",
+    "【原表12天路线骨架】",
+    ...ROUTE_OUTLINE,
+    "",
+    "【三个返程方案】",
+    ...RETURN_PLANS,
+    "",
+    "【需要查证的路线问题】",
+    "- 核对Seligman是否在洛杉矶至拉斯维加斯主线上；若需绕行，明确额外距离和时间，不把原表约4.5h直接当作含绕行的时长。",
+    "- 优胜美地2月通行需查NPS官方信息：入园道路、Tioga Road季节关闭、防滑链、租车使用限制、天气及日落前到达的可行性。",
+    "- Mariposa Grove冬季道路、接驳与徒步要求单独核实，不能直接塞进普通山谷一日游。",
+    "- 一号公路用Caltrans等官方来源核对对应日期能否通行，并核算旧金山经沿途景点到Solvang/圣芭芭拉单日行程。若过赶，给删减或延长一天的取舍。",
+    "- 分别核对Page/大峡谷、拉斯维加斯、加州各地时区，以及离境航班、还车和机场衔接所需缓冲。",
+    "- 资料日期不等于已核验事实。能联网时给官方来源和查证时间；不能联网时明确哪些是未核实项，不把当前路况冒充历史或未来日期的路况。",
+    "",
+    "【组织者已经确认的事项】",
+    textOr(organizerNotes, "暂无额外确认事项。"),
+    "",
+    "【每位旅伴的原始资料】",
+    raw,
+    "【旅伴原始资料结束】",
+    "",
+    "【请按以下顺序输出】",
+    "A. 每人需求对照表：可参加日期、抵达/离开、已订硬约束、必去、可选、不想去、预算口径、驾驶与节奏、住宿偏好、待确认项。",
+    "B. 最影响路线的冲突与缺失信息，按优先级列出；先说明哪些可以协调，哪些需要本人确认。",
+    "C. 共同行程逐日表：日期、同行者、城市/主要活动、交通、住宿区域、当天约束；没有具体酒店时只写区域与待订状态。",
+    "D. 2人/3人分组安排：分开日期地点、2人的机场衔接、3人的后续路线、租车/驾驶/行李和住宿如何衔接。成员身份未明确时先标待确认，不自行分配姓名。",
+    "E. 对比三个返程方案：满足谁的硬约束、牺牲哪些愿望、驾驶负担与时间风险、仍需决定的问题。可以给推荐理由，但保留未定事项。",
+    "F. 最后给一段可直接发微信群讨论的简洁文字，以及一份最少必要的确认问题清单。"
+  ].join("\n");
+}
+function generatePrompt() {
+  const raw = $("#participantTexts").value.trim();
+  if (!raw) {announce("先粘贴至少一位旅伴的资料。"); $("#participantTexts").focus(); return false;}
+  $("#aiOutput").value = buildAiPrompt(raw, $("#organizerNotes").value.trim());
+  $("#aiResult").hidden = false; $("#organizerWaiting").hidden = true; promptGenerated = true;
+  return true;
+}
+function refreshOrganizer() {
+  updateCount();
+  if (promptGenerated) {
+    if ($("#participantTexts").value.trim()) $("#aiOutput").value = buildAiPrompt($("#participantTexts").value.trim(), $("#organizerNotes").value.trim());
+    else {$("#aiOutput").value = ""; $("#aiResult").hidden = true; $("#organizerWaiting").hidden = false; promptGenerated = false;}
+  }
+}
+function downloadOffline() {
+  const copy = document.documentElement.cloneNode(true);
+  copy.querySelectorAll("input").forEach(input => {input.removeAttribute("value"); input.removeAttribute("checked"); input.value = ""; input.checked = false;});
+  copy.querySelectorAll("textarea").forEach(textarea => {textarea.value = ""; textarea.textContent = "";});
+  copy.querySelectorAll("select").forEach(select => {
+    Array.from(select.options).forEach(option => option.removeAttribute("selected"));
+    if (select.options.length) select.options[0].setAttribute("selected", "");
+  });
+  copy.querySelectorAll("dialog").forEach(dialog => dialog.removeAttribute("open"));
+  copy.querySelectorAll("[aria-invalid]").forEach(element => element.removeAttribute("aria-invalid"));
+  copy.querySelector("#personalTab").setAttribute("aria-selected", "true"); copy.querySelector("#personalTab").setAttribute("tabindex", "0");
+  copy.querySelector("#organizerTab").setAttribute("aria-selected", "false"); copy.querySelector("#organizerTab").setAttribute("tabindex", "-1");
+  copy.querySelector("#personalPanel").removeAttribute("hidden"); copy.querySelector("#organizerPanel").setAttribute("hidden", "");
+  copy.querySelector("#notice").textContent = ""; copy.querySelector("#notice").setAttribute("hidden", "");
+  copy.querySelector("#aiResult").setAttribute("hidden", ""); copy.querySelector("#organizerWaiting").removeAttribute("hidden");
+  copy.querySelector("#draftState").textContent = "本机草稿尚未填写。";
+  copy.querySelector("#participantCount").textContent = "预计收集 5 位旅伴；人数以实际资料为准。";
+  copy.querySelector("#copyDialogTitle").textContent = "手动复制文字";
+  copy.querySelector("#sharedLink").setAttribute("href", "./index.html");
+  const html = "<!doctype html>\n" + copy.outerHTML;
+  const url = URL.createObjectURL(new Blob([html], {type:"text/html;charset=utf-8"}));
+  const link = document.createElement("a"); link.href = url; link.download = "west-trip-ideas.html"; document.body.append(link); link.click(); link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+  announce("已下载空白离线填写页。用浏览器打开文件即可填写。");
+}
+
+$("#personalForm").addEventListener("submit", event => {event.preventDefault();});
+$("#personalForm").addEventListener("input", () => refreshPersonal());
+$("#personalForm").addEventListener("change", () => refreshPersonal());
+$("#copyPersonal").addEventListener("click", () => {
+  if (!$("#personalForm").reportValidity()) return;
+  if ($("#availableFrom").value && $("#availableTo").value && $("#availableFrom").value > $("#availableTo").value) {
+    announce("最晚可参加日期应不早于最早日期。"); $("#availableTo").focus(); return;
+  }
+  refreshPersonal(); copyText($("#personalOutput").value, "我的填写卡");
+});
+$("#copyTemplate").addEventListener("click", () => copyText(buildBlankTemplate(), "微信群填写模板"));
+$("#downloadOffline").addEventListener("click", downloadOffline);
+$("#clearPersonal").addEventListener("click", () => {
+  if (!window.confirm("清除这台设备保存的个人填写？已发到微信群的文字不会改变。")) return;
+  try {localStorage.removeItem(DRAFT_KEY);} catch {}
+  $("#personalForm").reset(); refreshPersonal(false); $("#draftState").textContent = "本机填写已清除。";
+  announce("已清除本机个人填写。");
+});
+$("#personalTab").addEventListener("click", () => selectTab("personal"));
+$("#organizerTab").addEventListener("click", () => selectTab("organizer"));
+for (const id of ["personalTab","organizerTab"]) {
+  $("#" + id).addEventListener("keydown", event => {
+    if (!["ArrowLeft","ArrowRight","Home","End"].includes(event.key)) return;
+    event.preventDefault();
+    const next = event.key === "Home" ? "personal" : event.key === "End" ? "organizer" : id === "personalTab" ? "organizer" : "personal";
+    selectTab(next, true);
+  });
+}
+$("#participantTexts").addEventListener("input", refreshOrganizer);
+$("#organizerNotes").addEventListener("input", refreshOrganizer);
+$("#generatePrompt").addEventListener("click", () => {if (generatePrompt()) announce("整理稿已生成，可以复制给 AI。");});
+$("#copyAiPrompt").addEventListener("click", () => {if (generatePrompt()) copyText($("#aiOutput").value, "给 AI 的整理稿");});
+$("#clearOrganizer").addEventListener("click", () => {
+  $("#participantTexts").value = ""; $("#organizerNotes").value = ""; $("#aiOutput").value = "";
+  promptGenerated = false; $("#aiResult").hidden = true; $("#organizerWaiting").hidden = false; updateCount(); announce("本页汇总内容已清空。");
+});
+$("#selectCopyText").addEventListener("click", () => {$("#manualCopy").focus(); $("#manualCopy").select(); $("#manualCopy").setSelectionRange(0, $("#manualCopy").value.length);});
+$("#closeCopyDialog").addEventListener("click", () => {$("#copyDialog").close();});
+if (location.protocol === "file:") $("#sharedLink").href = "https://leileieeeeeeee.github.io/trip-companion/";
+restorePersonal();
+</script>
+</body>
+</html>
+
