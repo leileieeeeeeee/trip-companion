@@ -1,5 +1,5 @@
-const CACHE = 'trip-companion-public-west-v1';
-const PUBLIC_FILES = ['./index.html','./styles.css','./app.js','./config.js','./itinerary.js','./ideas.html','./manifest.webmanifest'];
+const CACHE = 'trip-companion-public-west-2027-v2';
+const PUBLIC_FILES = ['./index.html','./styles.css','./app.js','./config.js','./itinerary.js','./ideas.html','./route.html','./manifest.webmanifest'];
 const publicUrls = new Set(PUBLIC_FILES.map(p=>new URL(p,self.location.href).href));
 const indexUrl = new URL('./index.html',self.location.href).href;
 const rootUrl = new URL('./',self.location.href).href;
