@@ -36,7 +36,7 @@ window.TRIP_PLAN = {
           "title": "抵达洛杉矶、取车",
           "place_name": "LAX Rental Car Center, 5251 W 98th St, Los Angeles",
           "map_url": null,
-          "notes": "4 位旅伴分时抵达；统一租车中心取车，两位获授权司机须带有效驾照及英文翻译件。",
+          "notes": "统一租车中心取车，两位获授权司机须带有效驾照及英文翻译件。",
           "completed": false,
           "period": "按顺序",
           "optional": false
@@ -48,7 +48,7 @@ window.TRIP_PLAN = {
           "title": "补给与圣莫尼卡",
           "place_name": "Santa Monica, California",
           "map_url": null,
-          "notes": "当天以休整为主，不给晚到旅伴安排过紧的景点。",
+          "notes": "当天以休整为主，不安排过紧景点。",
           "completed": false,
           "period": "按顺序",
           "optional": false
@@ -155,7 +155,7 @@ window.TRIP_PLAN = {
           "title": "五人会合",
           "place_name": "Harry Reid International Airport, Las Vegas",
           "map_url": null,
-          "notes": "第 5 位旅伴傍晚抵达 LV；机场接人另计具体车程。",
+          "notes": "在拉斯维加斯会合；机场接人另计具体车程。",
           "completed": false,
           "period": "按顺序",
           "optional": false
@@ -484,7 +484,7 @@ window.TRIP_PLAN = {
       },
       "warnings": [
         {
-          "text": "全程最长一天，占共同里程约 28.4%；必要时减少停靠活动或在沿线临时住宿。",
+          "text": "全程最长一天，占共同里程约 27.2%；必要时减少停靠活动或在沿线临时住宿。",
           "url": "https://quickmap.dot.ca.gov/",
           "label": "查看官方信息"
         }
@@ -620,12 +620,12 @@ window.TRIP_PLAN = {
         34.0522,
         -118.2437
       ],
-      "drive": "390 公里 · 5 小时 30 分（表内估计）",
-      "distanceKm": 390,
-      "driveMinutes": 330,
-      "risk": "中高",
+      "drive": "约531 公里 · 6 小时 43 分（路线计算，不含停留）",
+      "distanceKm": 531,
+      "driveMinutes": 403,
+      "risk": "高",
       "stay": {
-        "area": "洛杉矶（另有旅伴单独分流）",
+        "area": "洛杉矶",
         "hotel_name": "",
         "map_target": "Los Angeles, California",
         "notes": "住宿区域建议，酒店与预订状态待确认。",
@@ -663,7 +663,7 @@ window.TRIP_PLAN = {
           "title": "圣芭芭拉后抵达洛杉矶",
           "place_name": "Los Angeles, California",
           "map_url": null,
-          "notes": "共同SUV回LA；1位旅伴计划当晚自行回LV，具体航班或交通方式待定，不计入共同里程。",
+          "notes": "共同SUV回洛杉矶；个人分流交通另行协调。",
           "completed": false,
           "period": "按顺序",
           "optional": false
@@ -671,17 +671,19 @@ window.TRIP_PLAN = {
       ],
       "route": {
         "origin": "Monterey, California",
-        "destination": "Morro Bay, California",
+        "destination": "Los Angeles, California",
         "waypoints": [
           "Bixby Creek Bridge",
           "Big Sur, California",
-          "Ragged Point, California"
+          "Ragged Point, California",
+          "Solvang, California",
+          "Santa Barbara, California"
         ],
-        "label": "CA-1 Big Sur 海岸 → US-101 经 Solvang、Santa Barbara"
+        "label": "CA-1 Big Sur 海岸 → US-101 经 Solvang、Santa Barbara 至 LA"
       },
       "warnings": [
         {
-          "text": "原表390km/330min为估算；CA-1通行、硅谷折返、停车游览和单人分流均可能改变实际耗时。",
+          "text": "按具体停靠点计算约531km、纯驾6h43m，CA-1须贯通；封路改走US-101至LA约548km、6h10m。另留游览、停车、休息及堵车时间。",
           "url": "https://roads.dot.ca.gov/?roadnumber=1",
           "label": "查看官方信息"
         }
@@ -701,7 +703,7 @@ window.TRIP_PLAN = {
       "driveMinutes": 0,
       "risk": "低",
       "stay": {
-        "area": "洛杉矶（余3人）",
+        "area": "洛杉矶",
         "hotel_name": "",
         "map_target": "Los Angeles, California",
         "notes": "住宿区域建议，酒店与预订状态待确认。",
@@ -712,10 +714,10 @@ window.TRIP_PLAN = {
           "id": "27020200-0000-4000-8000-000000001101",
           "event_date": "2027-02-12",
           "event_time": null,
-          "title": "早班机分头返程",
+          "title": "分流返程",
           "place_name": "Los Angeles International Airport",
           "map_url": null,
-          "notes": "1 位旅伴从 LV、1 位旅伴从 LAX 早晨离境；前一晚单人分流交通待定。",
+          "notes": "个别返程及接驳按各自安排协调。",
           "completed": false,
           "period": "按顺序",
           "optional": false
@@ -749,7 +751,7 @@ window.TRIP_PLAN = {
     },
     {
       "date": "2027-02-13",
-      "title": "余 3 人自由活动、LAX 返程",
+      "title": "自由活动、LAX 返程",
       "city": "Los Angeles, California",
       "timeZone": "America/Los_Angeles",
       "coordinates": [
@@ -775,7 +777,7 @@ window.TRIP_PLAN = {
           "title": "LAX 返程与还车",
           "place_name": "LAX Rental Car Center, 5251 W 98th St, Los Angeles",
           "map_url": null,
-          "notes": "2 位早晨离开、1 位傍晚离开；确定最终司机与承租人还车时刻，避免提前飞离无权还车。",
+          "notes": "确定最终司机与承租人还车时刻，避免有权还车的司机提前离开。",
           "completed": false,
           "period": "按顺序",
           "optional": false
@@ -800,12 +802,12 @@ window.TRIP_PLAN = {
     {
       "id": "1",
       "title": "2/11 共同车辆返回洛杉矶 · 按当前主线",
-      "summary": "共同SUV按最新行程表从蒙特雷经一号公路返回洛杉矶；一位从LV离境的旅伴当晚自行回LV。",
+      "summary": "共同SUV按当前行程经蒙特雷、一号公路返回洛杉矶，个别分流另行协调。",
       "groups": [
-        "2/12 两位早班机分别由LV、LAX离境；单人分流交通不计全团里程。",
-        "剩余3位在洛杉矶看球／活动，2/13分时返程。"
+        "2/11约531km纯驾6h43m；个人接驳另行安排。",
+        "2/12晚上湖人比赛；余下时间自由活动、返程。"
       ],
-      "note": "单人2/11晚间从LA或沿途前往LV的交通方式、时刻待本人确认；不要求全团SUV返回LV。"
+      "note": "共同SUV优先按主线回洛杉矶，个人接驳不计共同里程。"
     },
     {
       "id": "2",
@@ -815,7 +817,7 @@ window.TRIP_PLAN = {
         "清晨核路；不得驶入关闭路段。",
         "共同SUV优先保障2/11回洛杉矶与分流交通衔接。"
       ],
-      "note": "海岸受阻时不要绕路强行赶景点，里程重算。"
+      "note": "经Salinas、Paso Robles、San Luis Obispo、Solvang、Santa Barbara至LA约548km、6h10m。不要绕路强行赶景点。"
     },
     {
       "id": "3",
@@ -825,7 +827,7 @@ window.TRIP_PLAN = {
         "若2/10晚住硅谷，2/11南返须另计里程和时间。",
         "若2/10晚住蒙特雷，次日路线更连续。"
       ],
-      "note": "两种安排待确认，不额外增加原表3185km，实际以选定住宿和驾驶路线为准。"
+      "note": "住宿尚待确认，不额外增加共同里程估算3326km，实际以选定住宿及路线为准。"
     }
   ],
   "sources": [
